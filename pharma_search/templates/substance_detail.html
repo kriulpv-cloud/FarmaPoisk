@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}{{ substance.name }} — ФармаПоиск{% endblock %}
+
+{% block content %}
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/">Главная</a></li>
+        <li class="breadcrumb-item"><a href="/reference/substances">Действующие вещества</a></li>
+        <li class="breadcrumb-item active">{{ substance.name }}</li>
+    </ol>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-header substance-detail-header py-3">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="rounded-3 bg-white bg-opacity-25 p-3">
+                        <i class="bi bi-eyedropper fs-2 text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="mb-0 text-white fw-bold">{{ substance.name }}</h3>
+                        {% if substance.synonyms %}
+                        <div class="text-white-50 small mt-1">{{ substance.synonyms }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="card-body p-4">
+
+                {% if substance.description %}
+                <div class="info-row mb-3">
+                    <div class="info-label">
+                        <i class="bi bi-file-text me-2 text-success"></i>Описание
+                    </div>
+                    <div class="info-value">{{ substance.description }}</div>
+                </div>
+                {% endif %}
+
+                {% if linked_drugs %}
+                <div class="info-row mb-3">
+                    <div class="info-label">
+                        <i class="bi bi-capsule me-2 text-success"></i>Часто используемые препараты
+                    </div>
+                    <div class="info-value">
+                        <div class="d-flex flex-wrap gap-2 mt-1">
+                            {% for name, drug in linked_drugs.items() %}
+                            {% if drug %}
+                            <a href="/reference/drugs/{{ drug.id }}" class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-capsule me-1"></i>{{ name }}
+                            </a>
+                            {% else %}
+                            <span class="btn btn-sm btn-outline-secondary disabled">{{ name }}</span>
+                            {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="d-flex gap-2 mt-4">
+                    <a href="/reference/substances" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left me-1"></i>Назад к списку
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

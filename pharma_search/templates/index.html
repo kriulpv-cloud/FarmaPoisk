@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}ФармаПоиск — Главная{% endblock %}
+
+{% block content %}
+
+<!-- Hero-секция с поиском -->
+<div class="hero-section rounded-3 mb-4 p-4 p-md-5">
+    <div class="row align-items-center">
+        <div class="col-lg-7">
+            <h1 class="hero-title mb-2">
+                <i class="bi bi-capsule-pill me-2"></i>Найдите нужное лекарство
+            </h1>
+            <p class="hero-subtitle mb-4">
+                Актуальные данные о наличии и ценах в аптеках. Быстрый поиск по названию или действующему веществу.
+            </p>
+            <form action="/search" method="get" class="search-form">
+                <div class="row g-2">
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0">
+                                <i class="bi bi-search text-muted"></i>
+                            </span>
+                            <input
+                                type="text"
+                                name="query"
+                                class="form-control border-start-0 ps-0"
+                                placeholder="Название или действующее вещество..."
+                                autocomplete="off"
+                            >
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <select name="city" class="form-select">
+                            <option value="">Все города</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <button type="submit" class="btn btn-success w-100 fw-semibold">
+                            <i class="bi bi-search me-1"></i>Найти
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="col-lg-5 d-none d-lg-flex justify-content-center">
+            <div class="hero-icon-wrap">
+                <i class="bi bi-hospital text-white opacity-25" style="font-size: 8rem;"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Быстрые ссылки -->
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <a href="/reference/drugs" class="card card-link h-100 text-decoration-none">
+            <div class="card-body d-flex align-items-center gap-3">
+                <div class="quick-icon bg-primary-subtle rounded-3 p-3">
+                    <i class="bi bi-capsule fs-3 text-primary"></i>
+                </div>
+                <div>
+                    <div class="fw-semibold">Справочник лекарств</div>
+                    <div class="text-muted small">Алфавитный указатель препаратов</div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a href="/reference/substances" class="card card-link h-100 text-decoration-none">
+            <div class="card-body d-flex align-items-center gap-3">
+                <div class="quick-icon bg-success-subtle rounded-3 p-3">
+                    <i class="bi bi-eyedropper fs-3 text-success"></i>
+                </div>
+                <div>
+                    <div class="fw-semibold">Действующие вещества</div>
+                    <div class="text-muted small">Фармакологические вещества</div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a href="/reference/diseases" class="card card-link h-100 text-decoration-none">
+            <div class="card-body d-flex align-items-center gap-3">
+                <div class="quick-icon bg-danger-subtle rounded-3 p-3">
+                    <i class="bi bi-heart-pulse fs-3 text-danger"></i>
+                </div>
+                <div>
+                    <div class="fw-semibold">Справочник заболеваний</div>
+                    <div class="text-muted small">Симптомы и препараты</div>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
+
+<!-- Примеры препаратов из справочника -->
+{% if drugs %}
+<div class="mb-2 d-flex align-items-center justify-content-between">
+    <h5 class="mb-0 fw-semibold text-secondary">
+        <i class="bi bi-grid me-2"></i>Препараты из справочника
+    </h5>
+    <a href="/reference/drugs" class="btn btn-sm btn-outline-primary">Все препараты</a>
+</div>
+<div class="drug-gallery">
+    <div class="drug-gallery-inner d-flex gap-3 pb-2">
+        {% for drug in drugs %}
+        <a href="/reference/drugs/{{ drug.id }}" class="drug-card-mini text-decoration-none flex-shrink-0">
+            <div class="card h-100 border-0 shadow-sm drug-card-hover">
+                <div class="card-body text-center p-3">
+                    <div class="drug-icon-wrap mb-2">
+                        <i class="bi bi-capsule fs-2 text-primary opacity-75"></i>
+                    </div>
+                    <div class="fw-semibold small text-dark">{{ drug.name }}</div>
+                    {% if drug.used_forms %}
+                    <div class="text-muted" style="font-size: 0.72rem;">{{ drug.used_forms[:40] }}{% if drug.used_forms|length > 40 %}…{% endif %}</div>
+                    {% endif %}
+                </div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}

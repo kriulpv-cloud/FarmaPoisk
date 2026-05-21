@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}PharmaMia{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root { --green: #198754; }
+        body { background: #f5f7fa; }
+        .site-header { background: linear-gradient(135deg, #145a32 0%, #27ae60 100%); }
+        .site-nav { background: #1a7a42; }
+        .site-nav .nav-link { color: rgba(255,255,255,0.85) !important; border-radius: 6px; padding: 0.4rem 0.75rem !important; }
+        .site-nav .nav-link:hover { background: rgba(255,255,255,0.15); color: #fff !important; }
+        .site-footer { background: #145a32; }
+    </style>
+</head>
+<body>
+<header class="site-header py-2">
+    <div class="container d-flex align-items-center gap-2">
+        <i class="bi bi-shop fs-3 text-white"></i>
+        <div>
+            <div class="fw-bold fs-5 text-white lh-1">PharmaMia</div>
+            <div class="text-white-50 small">Сеть аптек — демо-система</div>
+        </div>
+    </div>
+</header>
+<nav class="site-nav navbar navbar-expand-lg py-1">
+    <div class="container">
+        <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link" href="/"><i class="bi bi-house me-1"></i>Главная</a></li>
+            <li class="nav-item"><a class="nav-link" href="/medicines"><i class="bi bi-capsule me-1"></i>Все препараты</a></li>
+            <li class="nav-item"><a class="nav-link" href="/full_stock_json_load"><i class="bi bi-download me-1"></i>Экспорт JSON</a></li>
+        </ul>
+    </div>
+</nav>
+<main class="container py-4">
+    {% block content %}{% endblock %}
+</main>
+<footer class="site-footer mt-4 py-3">
+    <div class="container text-center text-white-50 small">
+        PharmaMia — имитационная система для тестирования ФармаПоиск
+    </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

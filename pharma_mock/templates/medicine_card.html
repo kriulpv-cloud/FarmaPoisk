@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{{ medicine.name }} — PharmaMia{% endblock %}
+{% block content %}
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/">Главная</a></li>
+        <li class="breadcrumb-item active">{{ medicine.name }}</li>
+    </ol>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow border-0">
+            <div class="card-header py-3" style="background: linear-gradient(135deg, #145a32, #27ae60);">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="rounded-3 bg-white bg-opacity-25 p-3">
+                        <i class="bi bi-capsule fs-2 text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="mb-0 text-white fw-bold">{{ medicine.name }}</h3>
+                        <span class="text-white-50 small">{{ medicine.form }}, {{ medicine.dosage }}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body p-4">
+                {% if medicine.manufacturer %}
+                <p><strong>Производитель:</strong> {{ medicine.manufacturer }}</p>
+                {% endif %}
+                {% if medicine.composition %}
+                <p><strong>Состав:</strong> {{ medicine.composition }}</p>
+                {% endif %}
+                {% if medicine.storage_conditions %}
+                <p><strong>Условия хранения:</strong> {{ medicine.storage_conditions }}</p>
+                {% endif %}
+                {% if medicine.full_description %}
+                <hr>
+                <p>{{ medicine.full_description }}</p>
+                {% endif %}
+                {% if medicine.contraindications %}
+                <div class="alert alert-warning py-2">
+                    <strong><i class="bi bi-exclamation-triangle me-1"></i>Противопоказания:</strong> {{ medicine.contraindications }}
+                </div>
+                {% endif %}
+                {% if medicine.side_effects %}
+                <div class="alert alert-info py-2">
+                    <strong><i class="bi bi-info-circle me-1"></i>Побочные эффекты:</strong> {{ medicine.side_effects }}
+                </div>
+                {% endif %}
+                <a href="/" class="btn btn-outline-secondary mt-2">
+                    <i class="bi bi-arrow-left me-1"></i>Назад
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

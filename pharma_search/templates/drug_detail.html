@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}{{ drug.name }} — ФармаПоиск{% endblock %}
+
+{% block content %}
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/">Главная</a></li>
+        <li class="breadcrumb-item"><a href="/reference/drugs">Справочник лекарств</a></li>
+        <li class="breadcrumb-item active">{{ drug.name }}</li>
+    </ol>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-header drug-detail-header py-3">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="drug-detail-icon rounded-3 bg-white bg-opacity-25 p-3">
+                        <i class="bi bi-capsule fs-2 text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="mb-0 text-white fw-bold">{{ drug.name }}</h3>
+                        {% if drug.atc_code %}
+                        <span class="badge bg-white bg-opacity-25 text-white mt-1">ATC: {{ drug.atc_code }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="card-body p-4">
+
+                {% if drug.used_forms %}
+                <div class="info-row mb-3">
+                    <div class="info-label">
+                        <i class="bi bi-box-seam me-2 text-primary"></i>Формы выпуска
+                    </div>
+                    <div class="info-value">{{ drug.used_forms }}</div>
+                </div>
+                {% endif %}
+
+                {% if drug.atc_code %}
+                <div class="info-row mb-3">
+                    <div class="info-label">
+                        <i class="bi bi-upc me-2 text-primary"></i>Код ATC
+                    </div>
+                    <div class="info-value"><code>{{ drug.atc_code }}</code></div>
+                </div>
+                {% endif %}
+
+                {% if drug.description %}
+                <div class="info-row mb-3">
+                    <div class="info-label">
+                        <i class="bi bi-file-text me-2 text-primary"></i>Описание
+                    </div>
+                    <div class="info-value">{{ drug.description }}</div>
+                </div>
+                {% endif %}
+
+                <div class="d-flex gap-2 mt-4">
+                    <a href="/reference/drugs" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left me-1"></i>Назад к списку
+                    </a>
+                    <a href="/search?query={{ drug.name }}" class="btn btn-success">
+                        <i class="bi bi-search me-1"></i>Найти в аптеках
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

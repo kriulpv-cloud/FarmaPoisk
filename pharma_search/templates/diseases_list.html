@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Справочник заболеваний — ФармаПоиск{% endblock %}
+
+{% block content %}
+
+<div class="page-header mb-4">
+    <h2 class="fw-bold mb-1">
+        <i class="bi bi-heart-pulse me-2 text-danger"></i>Справочник заболеваний
+    </h2>
+    <p class="text-muted mb-0">Описания заболеваний, симптомы и рекомендуемые препараты.</p>
+</div>
+
+<div class="row g-3">
+    {% for disease in diseases %}
+    <div class="col-md-6 col-lg-4">
+        <a href="/reference/diseases/{{ disease.id }}" class="text-decoration-none">
+            <div class="card h-100 border-0 shadow-sm disease-card">
+                <div class="card-body p-3">
+                    <div class="d-flex align-items-start gap-2">
+                        <div class="disease-icon rounded-2 bg-danger-subtle p-2 flex-shrink-0">
+                            <i class="bi bi-heart-pulse text-danger"></i>
+                        </div>
+                        <div>
+                            <div class="fw-semibold text-dark">{{ disease.name }}</div>
+                            {% if disease.synonyms %}
+                            <div class="text-muted small mt-1">{{ disease.synonyms[:50] }}{% if disease.synonyms|length > 50 %}…{% endif %}</div>
+                            {% endif %}
+                            {% if disease.symptoms %}
+                            <div class="text-secondary small mt-1">
+                                <i class="bi bi-thermometer me-1"></i>{{ disease.symptoms[:60] }}{% if disease.symptoms|length > 60 %}…{% endif %}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
